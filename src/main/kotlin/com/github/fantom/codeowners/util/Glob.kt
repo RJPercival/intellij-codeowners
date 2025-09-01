@@ -127,7 +127,7 @@ object Glob {
         var beginIndex = 0
 
         if (StringUtil.startsWith(it, Constants.DOUBLESTAR)) {
-            sb.append("(?:[^/]*?/)*")
+            sb.append("(?:[^/]*/)*")
             beginIndex = 2
             doubleStar = true
         } else if (StringUtil.startsWith(it, "*/")) {
@@ -137,13 +137,13 @@ object Glob {
         } else if (StringUtil.equals(Constants.STAR, it)) {
             sb.append(".*")
         } else if (StringUtil.startsWithChar(it, '*')) {
-            sb.append(".*?")
+            sb.append(".*")
         } else if (StringUtil.startsWithChar(it, '/')) {
             beginIndex = 1
         } else {
             val slashes = StringUtil.countChars(it, '/')
             if (slashes == 0 || slashes == 1 && StringUtil.endsWithChar(it, '/')) {
-                sb.append("(?:[^/]*?/)*")
+                sb.append("(?:[^/]*/)*")
             }
         }
 
@@ -155,10 +155,10 @@ object Glob {
             } else if (doubleStar) {
                 doubleStar = false
                 if (ch == '/') {
-                    sb.append("(?:[^/]*/)*?")
+                    sb.append("(?:[^/]*/)*")
                     return@forEach
                 } else {
-                    sb.append("[^/]*?")
+                    sb.append("[^/]*")
                 }
             }
             if (ch == '*') {
@@ -173,7 +173,7 @@ object Glob {
                         if (prev == '\u0000' || prev == '^' || prev == '/') {
                             doubleStar = true
                         } else {
-                            sb.append("[^/]*?")
+                            sb.append("[^/]*")
                         }
                         star = false
                     }
@@ -183,7 +183,7 @@ object Glob {
                 }
                 return@forEach
             } else if (star) {
-                sb.append("[^/]*?")
+                sb.append("[^/]*")
                 star = false
             }
             when {
